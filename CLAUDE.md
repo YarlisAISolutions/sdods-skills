@@ -66,12 +66,12 @@ session and network access, so it is not part of verify.
 
 ## Conventions
 
-- **Releases.** The sdods release workflow (`.github/workflows/release.yml`, in the job that runs when
-  `SKILLS_REPO_TOKEN` is set) runs the `plugin:build` package script. It then runs
-  `scripts/push-agent-plugin.mjs`, which writes one commit, authored by `SDODS <admin@sdods.com>` and
-  titled `sdods <version>`, straight to `main` through the GitHub Git Data API. That is the only way
-  content reaches `main` here. The version in `marketplace.json` and `plugin.json` always equals the
-  `@sdods/cli` version.
+- **Releases.** After an `@sdods/cli` publish, the sdods release workflow (`.github/workflows/release.yml`,
+  in a job that runs only when `SKILLS_REPO_TOKEN` is set) runs the `plugin:build` package script. It then
+  runs `scripts/push-agent-plugin.mjs`, which writes one commit, authored by `SDODS <admin@sdods.com>` and
+  titled `sdods <version>`, straight to `main` through the GitHub Git Data API. The version in
+  `marketplace.json` and `plugin.json` (and the README's version line) is the `@sdods/cli` release that
+  last pushed here; a release that skips the push leaves this repository behind npm.
 - **Agent and manual changes.** Work on a branch (`feat/<key>-...` or `fix/<key>-...` for a YCadence
   item) and open a PR. Never push to `main`.
 - **Commits.** Use a Conventional Commit subject (`docs: ...`, `fix: ...`). For a YCadence item, add a
@@ -104,6 +104,6 @@ session and network access, so it is not part of verify.
 - `sdods`: the monorepo and the source of everything here (build script, skills, agents, hook, CLI, MCP).
 - `sdods-cloud` (private): sdods.com's deployment of SDODS, the Firebase-specific parts.
 - `sdods-deploy` (private, Yarlis Platform & Delivery): deploy configuration for sdods.com.
-- `sdods-releases`: SDODS desktop installers, checksums and the signed apt repository.
+- `sdods-releases`: SDODS desktop installers and their checksums.
 - `homebrew-sdods`: Homebrew tap for the SDODS CLI, generated from each npm release.
 - `scoop-sdods`: Scoop bucket for the SDODS desktop app on Windows.
